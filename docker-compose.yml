@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  ff-api-bot:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/player-info?uid=123456789&region=IND"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
